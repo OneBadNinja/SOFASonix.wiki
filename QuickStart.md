@@ -13,8 +13,8 @@ Table of Contents:
 
 The SOFASonix schema can be initialised as follows
 
-```
-From SOFASonix import SOFAFile
+```python
+from SOFASonix import SOFAFile
 
 sofa = SOFAFile(convention, version=False, specVersion=False, load=False, **dims)
 ```
@@ -29,7 +29,7 @@ The parameters of the constructor are explained below
 **Note:** The supplied *version* and *specVersions* must be compatible with the
 [supported conventions](https://github.com/OneBadNinja/SOFASonix/wiki/Supported-Conventions) along with the convention name. Should there be any issues, SOFASonix will raise an informative SOFAError such as shown below
 
-```
+```python
 [In]: sofa = SOFAFile("simplefreefieldhrir", 0.1, 0.5)
 
 [Out]: SOFAError: Incompatible convention version (0.1) and spec version (0.5) supplied. The following pairs are available for 'SimpleFreeFieldHRIR':
