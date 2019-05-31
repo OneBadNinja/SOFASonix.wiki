@@ -76,6 +76,7 @@ Certain parameters defined by AES69-2015 are assigned special privileges for def
 
 SOFASonix accommodates for parameter-defined dimensions in all cases, and will print a message every time a dimension is set through a parameter-value. 
 
+**NOTE:** Parameter-definitions of dimensions have the highest priority at this stage.
 
 ## 3 - Viewing convention parameters
 SOFASonix supports showing what convention parameters are part of the specific convention and version. This can be seen by running the view() command on an instantiated SOFAFile object.
