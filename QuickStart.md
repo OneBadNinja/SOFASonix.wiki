@@ -107,7 +107,7 @@ SOFASonix provides a shorthand and an explicit method for accessing convention p
 
 ### 4.1 Obtaining the value of a parameter
 
-As part of the shorthand accessibility feature of SOFASonix, parameter values can be viewed using dot-notation followed by the shorthand name of the parameter (which can be viewed using the method in the previous section). The shorthand names are effectively the SOFAConvention parameter names with ":" and "." replaced by "_". They are also case-insensitive.
+As part of the shorthand accessibility feature of SOFASonix, parameter values can be viewed using dot-notation followed by the shorthand name of the parameter (shorthand names are listed with the view() method of section 3 above). The shorthand names are effectively the SOFAConvention parameter names with ":" and "." replaced by "_". They are also case-insensitive.
 
 ```
 # Accessing the Data.IR parameter
