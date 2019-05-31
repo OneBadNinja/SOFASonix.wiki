@@ -1,3 +1,14 @@
+This quickstart guide introduces a few of the most important features of the API for both creating and loading SOFA files. More indepth explanations of the API will follow in the near future.
+
+Table of Contents:
+1. [Creating a new SOFA File](#user-content-1---creating-a-new-sofa-file)
+2. [Setting convention dimensions](#user-content-2---setting-convention-dimensions)
+3. [Viewing convention parameters](#user-content-3---viewing-convention-parameters)
+4. [Accessing parameter values](#user-content-4---accessing-parameter-values)
+5. [Exporting a SOFA file](#user-content-5---exporting-a-sofa-file)
+6. [Loading a SOFA file](#user-content-6---loading-a-sofa-file)
+ 
+
 ## 1 - Creating a new SOFA File
 
 The SOFASonix schema can be initialised as follows
@@ -28,7 +39,6 @@ The parameters of the constructor are explained below
 - Version: 0.3, Spec Version: 0.5
 ```
 
-<hr>
 
 ## 2 - Setting convention dimensions
 Dimension values of the convention are set using the following four methods:
@@ -66,7 +76,6 @@ Certain parameters defined by AES69-2015 are assigned special privileges for def
 
 SOFASonix accommodates for parameter-defined dimensions in all cases, and will print a message every time a dimension is set through a parameter-value. 
 
-<hr>
 
 ## 3 - Viewing convention parameters
 SOFASonix supports showing what convention parameters are part of the specific convention and version. This can be seen by running the view() command on an instantiated SOFAFile object.
@@ -83,7 +92,6 @@ This shows the following columns in tabular form
 * M - Shows whether the parameter is mandatory or not
 * Dims - Shows the accepted dimensions of the parameter if it is a double or a string.
 
-<hr>
 
 ## 4 - Accessing parameter values
 SOFASonix provides a shorthand and an explicit method for accessing convention parameters - editing or viewing their values.
@@ -124,7 +132,6 @@ sofa.setParam("GLOBAL:AuthorContact", 'myemail@tld.com')
 ### 4.3 Validation
 SOFASonix has a strict set of validation rules that reflect the structure and rules for each standard. For instance, parameters of type ('double') must have the correct dimensions before being accepted. Informative errors will be raised if parameter values are of incorrect format.
 
-<hr> 
 
 ## 5 - Exporting a SOFA file
 Once all parameters required by the convention are supplied, the export() method can be used to generate the SOFA file:
@@ -137,7 +144,6 @@ This will generate a file SOFAFILENAME.sofa in the same directroy. **Note:** the
 
 The export() will only be successful provided that data validation is passed. Should there be any issues, informative exceptions will be raised when export() is called.
 
-<hr>
 
 ## 6 - Loading a SOFA file
 SOFA files may be loaded using the load() command.
