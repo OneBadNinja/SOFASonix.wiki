@@ -1,4 +1,4 @@
-SOFASonix (V1.0.1) currently supports the following conventions
+SOFASonix (V1.0.2) currently supports the following conventions
 
 |Convention|Version|SOFAConventionsVersion|
 |---|---|---|
@@ -21,3 +21,5 @@ SOFASonix (V1.0.1) currently supports the following conventions
 |SimpleFreeFieldSOS|1.0|1.0|
 |SingleRoomDRIR|1.0|0.3|
 ||0.5|0.1|
+|MusicalInstrumentDirectivity|1.0|1.0|
+|FreeFieldDirectivityTF|1.0|0.1|
