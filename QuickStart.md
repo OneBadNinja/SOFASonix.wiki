@@ -50,7 +50,7 @@ Dimension values of the convention are set using the following four methods:
 ### 2.1 Dot notation
 Dimensions can be assigned a value using the shorthand dot notation. The SOFASonix object can be followed with the dimension name (case-insensitive) which must be prefixed using an underscore:
 
-```
+```python
 # Set dimension E
 sofa._e =2
 
@@ -67,13 +67,13 @@ Only dimensions that are editable (ie not READ-ONLY with respect to the conventi
 ### 2.2 setDim() and getDim()
 Alternatively, the setDim() method can be used.
 
-```
+```python
 sofa.setDim("N", 1024)
 ```
 
 To obtain dimension values, getDim() may also be used
 
-```
+```python
 print(sofa.getDim("n"))
 ```
 
@@ -89,7 +89,7 @@ SOFASonix accommodates for parameter-defined dimensions in all cases, and will p
 ## 3 - Viewing convention parameters
 SOFASonix supports showing what convention parameters are part of the specific convention and version. This can be seen by running the view() command on an instantiated SOFAFile object.
 
-```
+```python
 sofa.view()
 ```
 
@@ -109,14 +109,14 @@ SOFASonix provides a shorthand and an explicit method for accessing convention p
 
 As part of the shorthand accessibility feature of SOFASonix, parameter values can be viewed using dot-notation followed by the shorthand name of the parameter (shorthand names are listed with the view() method of section 3 above). The shorthand names are effectively the SOFAConvention parameter names with ":" and "." replaced by "_". They are also case-insensitive.
 
-```
+```python
 # Accessing the Data.IR parameter
 print(sofa.data_ir)
 ```
 
 The more explicit approach for accessing parameters is using the getParam() method. This is not case-insensitive and must provide the parameter name exactly as specified in the convention on the SOFAConventions website ie
 
-```
+```python
 # Using the explicit approach
 print(sofa.getParam("GLOBAL:Conventions")
 print(sofa.getParam("Data.IR")
@@ -127,14 +127,14 @@ The shorthand notation is recommended for its ease of use.
 ### 4.2 Editing/assigning parameter values
 Editing parameter values is similar to viewing the current values. The shorthand method:
 
-```
+```python
 sofa.global_authorcontact = 'myemail@tld.com'
 sofa.data_ir = myarray
 ```
 
 The explicit method
 
-```
+```python
 sofa.setParam("GLOBAL:AuthorContact", 'myemail@tld.com')
 ```
 
@@ -145,7 +145,7 @@ SOFASonix has a strict set of validation rules that reflect the structure and ru
 ## 5 - Exporting a SOFA file
 Once all parameters required by the convention are supplied, the export() method can be used to generate the SOFA file:
 
-```
+```python
 sofa.export("SOFAFILENAME")
 ```
 
@@ -157,7 +157,7 @@ The export() will only be successful provided that data validation is passed. Sh
 ## 6 - Loading a SOFA file
 SOFA files may be loaded using the load() command.
 
-```
+```python
 loadsofa = SOFAFile.load("sofafile.sofa")
 ```
 
@@ -165,7 +165,7 @@ The load() function also supports custom parameters that may be added from third
 
 Once the SOFA file has been loaded, the same methods/functions are applicable from sections 2-5.
 
-```
+```python
 loadsofa = SOFAFile.load("sofafile.sofa")
 
 # View the convention parameters
