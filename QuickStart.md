@@ -48,10 +48,10 @@ Dimension values of the convention are set using the following four methods:
 4. Parameter-Defined
 
 ### 2.1 Dot notation
-Dimensions can be assigned a value using the shorthand dot notation. The SOFASonix object can be followed with the dimension name which must be prefixed using an underscore:
+Dimensions can be assigned a value using the shorthand dot notation. The SOFASonix object can be followed with the dimension name (case-insensitive) which must be prefixed using an underscore:
 
 ```
-# Set dimension E (case-insensitive)
+# Set dimension E
 sofa._e =2
 
 # Set dimension N 
@@ -64,12 +64,20 @@ print(sofa._N)
 
 Only dimensions that are editable (ie not READ-ONLY with respect to the convention) can be changed.
 
-### 2.2 setDim()
+### 2.2 setDim() and getDim()
 Alternatively, the setDim() method can be used.
 
 ```
-sofa.setDim("N", 1024)  # Also case-insensitive
+sofa.setDim("N", 1024)
 ```
+
+To obtain dimension values, getDim() may also be used
+
+```
+print(sofa.getDim("n"))
+```
+
+Both setDim() and getDim() are case-insensitive with dimension letters.
 
 ### 2.3 Parameter-Defined
 Certain parameters defined by AES69-2015 are assigned special privileges for defining certain dimensions. These parameter dimensions are represented by a lower-case letter in their dimensions definition. For instance, with respect to the [GeneralFIR](https://www.sofaconventions.org/mediawiki/index.php/GeneralFIR) convention, the parameter "EmitterPosition" can have dimensions of either **eCI** or **eCM**. The lower-case e means that the size of the EmitterPosition array's first dimension should set the emitter dimension E.
