@@ -46,6 +46,10 @@ sofa._e =2
 
 # Set dimension N 
 sofa._N = 1024
+
+# Print dimensions
+print(sofa._E)
+print(sofa._N)
 ```
 
 Only dimensions that are editable (ie not READ-ONLY with respect to the convention) can be changed.
@@ -119,3 +123,45 @@ sofa.setParam("GLOBAL:AuthorContact", 'myemail@tld.com')
 
 ### 4.3 Validation
 SOFASonix has a strict set of validation rules that reflect the structure and rules for each standard. For instance, parameters of type ('double') must have the correct dimensions before being accepted. Informative errors will be raised if parameter values are of incorrect format.
+
+<hr> 
+
+## 5 - Exporting a SOFA file
+Once all parameters required by the convention are supplied, the export() method can be used to generate the SOFA file:
+
+```
+sofa.export("SOFAFILENAME")
+```
+
+This will generate a file SOFAFILENAME.sofa in the same directroy. **Note:** the .sofa extension is appended automatically. 
+
+The export() will only be successful provided that data validation is passed. Should there be any issues, informative exceptions will be raised when export() is called.
+
+<hr>
+
+## 6 - Loading a SOFA file
+SOFA files may be loaded using the load() command.
+
+```
+loadsofa = SOFAFile.load("sofafile.sofa")
+```
+
+The load() function also supports custom parameters that may be added from third party APIs which are not part of the official convention. Messages will be printed in the console specifying which of these 'foreign parameters' has been imported (these may also be exported without any issues when saving a modified variant of the file).
+
+Once the SOFA file has been loaded, the same methods/functions are applicable from sections 2-5.
+
+```
+loadsofa = SOFAFile.load("sofafile.sofa")
+
+# View the convention parameters
+loadsofa.view()
+
+# Copy impulse response data
+data = loadsofa.data_ir
+
+# Edit parameters
+loadsofa.global_comment = "This is a new description of the file"
+
+# Re-export sofa file
+loadsofa.export("sofafile_new.sofa")
+```
