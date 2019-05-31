@@ -1,0 +1,121 @@
+## 1 - Creating a new SOFA File
+
+The SOFASonix schema can be initialised as follows
+
+```
+From SOFASonix import SOFAFile
+
+sofa = SOFAFile(convention, version=False, specVersion=False, load=False, **dims)
+```
+
+The parameters of the constructor are explained below
+* **convention** - The SOFA convention name (ie GeneralFIR). The case does not matter ('generalfir' is also acceptable).
+* **version** - The "GLOBAL:SOFAConventionsVersion" of the convention (as defined in the global parameters of every SOFA conventnion). This is optional and defaults to the latest.
+* **specVersion** - The "GLOBAL:Version" parameter of the convention. Optional and defaults to the latest
+* **load** - A boolean parameter used only when loading files (link) to prevent overwriting the "GLOBAL:DateCreated" and "GLOBAL:DateModified" parameters.
+* **dims** - The explicit value for any SOFA dimension can be passed directly to the constructor (ie N = 1024, E = 2).
+
+**Note:** The supplied *version* and *specVersions* must be compatible with the
+[supported conventions](https://github.com/OneBadNinja/SOFASonix/wiki/Supported-Conventions) along with the convention name. Should there be any issues, SOFASonix will raise an informative SOFAError such as shown below
+
+```
+[In]: sofa = SOFAFile("simplefreefieldhrir", 0.1, 0.5)
+
+[Out]: SOFAError: Incompatible convention version (0.1) and spec version (0.5) supplied. The following pairs are available for 'SimpleFreeFieldHRIR':
+
+- Version: 1.0, Spec Version: 1.0
+- Version: 0.4, Spec Version: 0.6
+- Version: 0.3, Spec Version: 0.5
+```
+
+<hr>
+
+## 2 - Setting convention dimensions
+Dimension values of the convention are set using the following four methods:
+1. During Instantiation (as explained in section 1)
+2. Dot Notation
+3. Using setDim()
+4. Parameter-Defined
+
+### 2.1 Dot notation
+Dimensions can be assigned a value using the shorthand dot notation. The SOFASonix object can be followed with the dimension name which must be prefixed using an underscore:
+
+```
+# Set dimension E (case-insensitive)
+sofa._e =2
+
+# Set dimension N 
+sofa._N = 1024
+```
+
+Only dimensions that are editable (ie not READ-ONLY with respect to the convention) can be changed.
+
+### 2.2 setDim()
+Alternatively, the setDim() method can be used.
+
+```
+sofa.setDim("N", 1024)  # Also case-insensitive
+```
+
+### 2.3 Parameter-Defined
+Certain parameters defined by AES69-2015 are assigned special privileges for defining certain dimensions. These parameter dimensions are represented by a lower-case letter in their dimensions definition. For instance, with respect to the [GeneralFIR](https://www.sofaconventions.org/mediawiki/index.php/GeneralFIR) convention, the parameter "EmitterPosition" can have dimensions of either **eCI** or **eCM**. The lower-case e means that the size of the EmitterPosition array's first dimension should set the emitter dimension E.
+
+SOFASonix accommodates for parameter-defined dimensions in all cases, and will print a message every time a dimension is set through a parameter-value. 
+
+<hr>
+
+## 3 - Viewing convention parameters
+SOFASonix supports showing what convention parameters are part of the specific convention and version. This can be seen by running the view() command on an instantiated SOFAFile object.
+
+```
+sofa.view()
+```
+
+This shows the following columns in tabular form
+* Shorthand - The shorthand syntax for quickly editing/viewing the parameter value. Explained in the following section.
+* Type - The parameter type (A = Attribute, D = Double, S = String)
+* Value - Shows a preview of the value for parameter that is an attribute, and the array shape if the parameter is a double or string
+* RO - Shows the READ-ONLY state of the parameter, which is convention-specific according to [SOFAConventions](https://www.sofaconventions.org/mediawiki/index.php/SOFA_(Spatially_Oriented_Format_for_Acoustics))
+* M - Shows whether the parameter is mandatory or not
+* Dims - Shows the accepted dimensions of the parameter if it is a double or a string.
+
+<hr>
+
+## 4 - Accessing parameter values
+SOFASonix provides a shorthand and an explicit method for accessing convention parameters - editing or viewing their values.
+
+### 4.1 Obtaining the value of a parameter
+
+As part of the shorthand accessibility feature of SOFASonix, parameter values can be viewed using dot-notation followed by the shorthand name of the parameter (which can be viewed using the method in the previous section). The shorthand names are effectively the SOFAConvention parameter names with ":" and "." replaced by "_". Their are also case-insensitive.
+
+```
+# Accessing the Data.IR parameter
+print(sofa.data_ir)
+```
+
+The more explicit approach for accessing parameters is using the getParam() method. This is not case-insensitive and must provide the parameter name exactly as specified in the convention on the SOFAConventions website ie
+
+```
+# Using the explicit approach
+print(sofa.getParam("GLOBAL:Conventions")
+print(sofa.getParam("Data.IR")
+```
+
+The shorthand notation is recommended for its ease of use.
+
+### 4.2 Editing/assigning parameter values
+Editing parameter values is similar to viewing the current values. The shorthand method:
+
+```
+sofa.global_authorcontact = 'myemail@tld.com'
+sofa.data_ir = myarray
+```
+
+The explicit method
+
+```
+sofa.setParam("GLOBAL:AuthorContact", 'myemail@tld.com')
+```
+
+### 4.3 Validation
+SOFASonix has a strict set of validation rules that reflect the structure and rules for each standard. For instance, parameters of type ('double') must have the correct dimensions before being accepted. Informative errors will be raised if parameter values are of incorrect format.
