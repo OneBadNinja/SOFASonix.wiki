@@ -1,6 +1,6 @@
 SOFASonix is packaged with a Templates folder for quickly generating SOFA files for each of the supported conventions. Each script clarifies which parameters are mandatory and the required dimensions for Double or String variables. An example template is shown below for the GeneralFIR convention.
 
-```
+```python
 from SOFASonix import SOFAFile
 import numpy as np
 
