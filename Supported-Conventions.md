@@ -1,4 +1,4 @@
-SOFASonix (V1.0.2) currently supports the following conventions
+SOFASonix (as of V1.0.2) currently supports the following conventions
 
 |Convention|Version|SOFAConventionsVersion|
 |---|---|---|
