@@ -28,7 +28,7 @@ This will generate the following files in the directory the script above is run:
 └── SimpleFreeFieldHRIR_0.5_0.3.py
 
 ```
-The contents of each example file are displayed below for demonstration. These files may be edited to insert the necessary information (whilst removing any non-mandatory options if desired) and then each script may be run to generate the corresponding SOFA file with the SOFASonix API.
+The contents of each example file are displayed below for demonstration, with default dimension and parameter values where available. These files may be edited to insert the necessary information (whilst removing any non-mandatory options if desired) and then each script may be run to generate the corresponding SOFA file with the SOFASonix API.
 
 #### GeneralFIRE_0.6_0.1.py
 ```python
