@@ -1,6 +1,6 @@
 SOFASonix is packaged with a Template Generator for each convention supported by the API. The generated templates are python scripts that can be edited to quickly create SOFA files. Each template clarifies which parameters are mandatory for a given convention and version, alongside the required dimensions for Double or String variables.
 
-The Templates folder of this repository contains generated templates for the latest versions of each convention (as of 01.06.19). However, templates for any convention version (GLOBAL:Version and GLOBAL:SOFAConventionsVersion) may be generated. The process is explained below.
+The Templates folder of this repository contains generated templates for the latest versions of each convention (as of 01.06.19). However, templates for any convention version (GLOBAL:Version and GLOBAL:SOFAConventionsVersion) may be generated. The process for doing this is explained below.
 
 ### Utilising the template generator
 
