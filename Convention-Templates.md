@@ -4,7 +4,7 @@ The Templates folder of this repository contains generated templates for the lat
 
 ### Utilising the template generator
 
-Suppose it is of interest to generate three SOFA files for a custom third party API. The conventions are "SimpleFreeFieldHRIR", "MultiSpeakerBRIR" and "GeneralFIRE". The API supports the following versions for each of these conventions:
+Suppose it is of interest to generate three SOFA files for a custom third-party API. The conventions are "SimpleFreeFieldHRIR", "MultiSpeakerBRIR" and "GeneralFIRE". The third-party API supports the following versions for each of these conventions:
 
 * **SimpleFreeFieldHRIR** - Version: 0.5, SOFAConventionsVersion: 0.3
 * **MultiSpeakerBRIR** - Version:0.6, SOFAConventionsVersion: 0.2
