@@ -4,11 +4,11 @@ The Templates folder of this repository contains generated templates for the lat
 
 ### Utilising the template generator
 
-Suppose it is of interest to generate three SOFA files for a custom third-party API. The conventions are "SimpleFreeFieldHRIR", "MultiSpeakerBRIR" and "GeneralFIRE". The third-party API supports the following versions for each of these conventions:
+Suppose it is of interest to generate three SOFA files for a custom third-party API. The conventions are "SimpleFreeFieldHRIR", "GeneralFIRE" and "MultiSpeakerBRIR". The third-party API supports the following versions for each of these conventions:
 
 * **SimpleFreeFieldHRIR** - Version: 0.5, SOFAConventionsVersion: 0.3
-* **MultiSpeakerBRIR** - Version:0.6, SOFAConventionsVersion: 0.2
 * **GeneralFIRE** - Version: 0.6, SOFAConventionsVersion: 0.1
+* **MultiSpeakerBRIR** - Version:0.6, SOFAConventionsVersion: 0.2
 
 To generate a template for each of these configurations, the following script can be used
 
@@ -16,8 +16,8 @@ To generate a template for each of these configurations, the following script ca
 from SOFASonix import TemplateGenerator
 
 TemplateGenerator("SimpleFreeFieldHRIR", version=0.3, specVersion=0.5)
-TemplateGenerator("MultiSpeakerBRIR", version=0.2, specVersion=0.6)
 TemplateGenerator("GeneralFIRE", version=0.1, specVersion=0.6)
+TemplateGenerator("MultiSpeakerBRIR", version=0.2, specVersion=0.6, useNone=False)
 ```
 
 This will generate the following files in the directory the script above is run:
@@ -29,6 +29,8 @@ This will generate the following files in the directory the script above is run:
 
 ```
 The contents of each example file are displayed below for demonstration, with default dimension and parameter values where available. These files may be edited to insert the necessary information (whilst removing any non-mandatory options if desired) and then run to generate the corresponding SOFA files using the SOFASonix API.
+
+**Note** By default, the TemplateGenerator assigns a value of None to all non-mandatory parameters. This means they will be removed and hence not be included in the exported SOFA file. This default assignment is simply for convenience and can be disabled using the ```useNone=False``` argument, as seen with the MultiSpeakerBRIR case.
 
 #### GeneralFIRE_0.6_0.1.py
 ```python
@@ -102,8 +104,8 @@ sofa.GLOBAL_Comment = ""
 sofa.GLOBAL_License = "No license provided, ask the author for permission"
 sofa.GLOBAL_Organization = ""
 sofa.GLOBAL_RoomType = "free field"
-sofa.GLOBAL_DateCreated = "2019-06-01 02:43:53"
-sofa.GLOBAL_DateModified = "2019-06-01 02:43:53"
+sofa.GLOBAL_DateCreated = "2019-06-01 19:54:15"
+sofa.GLOBAL_DateModified = "2019-06-01 19:54:15"
 sofa.GLOBAL_Title = ""
 sofa.ListenerPosition_Type = "cartesian"
 sofa.ListenerPosition_Units = "meter"
@@ -161,7 +163,6 @@ sofa.Data_Delay = np.zeros(1)
 sofa.export("filename")
 
 ```
-
 
 #### MultiSpeakerBRIR_0.6_0.2.py
 ```python
@@ -235,8 +236,8 @@ sofa.GLOBAL_Comment = ""
 sofa.GLOBAL_License = "No license provided, ask the author for permission"
 sofa.GLOBAL_Organization = ""
 sofa.GLOBAL_RoomType = "reverberant"
-sofa.GLOBAL_DateCreated = "2019-06-01 02:43:53"
-sofa.GLOBAL_DateModified = "2019-06-01 02:43:53"
+sofa.GLOBAL_DateCreated = "2019-06-01 19:54:15"
+sofa.GLOBAL_DateModified = "2019-06-01 19:54:15"
 sofa.GLOBAL_Title = ""
 sofa.GLOBAL_DatabaseName = ""
 sofa.GLOBAL_ListenerShortName = ""
@@ -253,14 +254,14 @@ sofa.EmitterPosition_Units = "meter"
 sofa.Data_SamplingRate_Units = "hertz"
 
 # ----- Non-Mandatory attributes -----
-sofa.GLOBAL_ApplicationName = ""
-sofa.GLOBAL_ApplicationVersion = ""
-sofa.GLOBAL_History = ""
-sofa.GLOBAL_References = ""
-sofa.GLOBAL_Origin = ""
-sofa.GLOBAL_RoomDescription = ""
-sofa.EmitterView_Type = "cartesian"
-sofa.EmitterView_Units = "meter"
+sofa.GLOBAL_ApplicationName = None
+sofa.GLOBAL_ApplicationVersion = None
+sofa.GLOBAL_History = None
+sofa.GLOBAL_References = None
+sofa.GLOBAL_Origin = None
+sofa.GLOBAL_RoomDescription = None
+sofa.EmitterView_Type = None
+sofa.EmitterView_Units = None
 
 
 """
@@ -299,10 +300,10 @@ sofa.Data_Delay = np.zeros(1)
 # ----- Non-mandatory double variables -----
 
 # Needs dimensions ECI or ECM
-sofa.EmitterUp = np.zeros(1)
+sofa.EmitterUp = None
 
 # Needs dimensions ECI or ECM
-sofa.EmitterView = np.zeros(1)
+sofa.EmitterView = None
 
 
 """
