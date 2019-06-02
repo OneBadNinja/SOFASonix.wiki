@@ -8,6 +8,7 @@ Table of Contents:
 5. [Exporting a SOFA file](#user-content-5---exporting-a-sofa-file)
 6. [Loading a SOFA file](#user-content-6---loading-a-sofa-file)
  
+**Note:** Upon reading this section, it is recommended to read about the [Convention Templates](https://github.com/OneBadNinja/SOFASonix/wiki/Convention-Templates) for quickly generating the code structure for each convention.
 
 ## 1 - Creating a new SOFA File
 
