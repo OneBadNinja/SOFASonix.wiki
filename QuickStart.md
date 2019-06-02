@@ -24,7 +24,7 @@ The parameters of the constructor are explained below
 * **convention** - The SOFA convention name (ie GeneralFIR). The case does not matter ('generalfir' is also acceptable).
 * **version** - The "GLOBAL:SOFAConventionsVersion" of the convention (as defined in the global parameters of every SOFA conventnion). This is optional and defaults to the latest.
 * **specVersion** - The "GLOBAL:Version" parameter of the convention. Optional and defaults to the latest
-* **load** - A boolean parameter used only when [loading files](https://github.com/OneBadNinja/SOFASonix/wiki/QuickStart#user-content-6---loading-a-sofa-file) to prevent overwriting the "GLOBAL:DateCreated" and "GLOBAL:DateModified" parameters.
+* **load** - A boolean parameter used only when [loading files](https://github.com/OneBadNinja/SOFASonix/wiki/QuickStart#user-content-6---loading-a-sofa-file) to prevent overwriting the "GLOBAL:DateCreated" and "GLOBAL:DateModified" parameters. This is for internal use only, and can be safely ignored.
 * **dims** - The explicit value for any SOFA dimension can be passed directly to the constructor (ie N = 1024, E = 2).
 
 **Note:** The supplied *version* and *specVersions* must be compatible with the
