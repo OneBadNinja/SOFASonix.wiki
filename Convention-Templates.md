@@ -15,9 +15,9 @@ To generate a template for each of these configurations, the following script ca
 ```python
 from SOFASonix import TemplateGenerator
 
-TemplateGenerator("SimpleFreeFieldHRIR", version=0.3, specVersion=0.5)
-TemplateGenerator("GeneralFIRE", version=0.1, specVersion=0.6)
-TemplateGenerator("MultiSpeakerBRIR", version=0.2, specVersion=0.6, useNone=False)
+TemplateGenerator("SimpleFreeFieldHRIR", sofaConventionsVersion=0.3, version=0.5)
+TemplateGenerator("GeneralFIRE", sofaConventionsVersion=0.1, version=0.6)
+TemplateGenerator("MultiSpeakerBRIR", sofaConventionsVersion=0.2, version=0.6, useNone=False)
 ```
 
 This will generate the following files in the directory the script above is run:
@@ -82,7 +82,7 @@ import numpy as np
 """
 
 # Create SOFAFile object with the latest GeneralFIRE convention
-sofa = SOFAFile("GeneralFIRE", version=0.1, specVersion=0.6)
+sofa = SOFAFile("GeneralFIRE", sofaConventionsVersion=0.1, version=0.6)
 
 # Set dimensions
 sofa._M = 100
@@ -104,8 +104,8 @@ sofa.GLOBAL_Comment = ""
 sofa.GLOBAL_License = "No license provided, ask the author for permission"
 sofa.GLOBAL_Organization = ""
 sofa.GLOBAL_RoomType = "free field"
-sofa.GLOBAL_DateCreated = "2019-06-01 19:58:13"
-sofa.GLOBAL_DateModified = "2019-06-01 19:58:13"
+sofa.GLOBAL_DateCreated = "2019-06-07 19:38:06"
+sofa.GLOBAL_DateModified = "2019-06-07 19:38:06"
 sofa.GLOBAL_Title = ""
 sofa.ListenerPosition_Type = "cartesian"
 sofa.ListenerPosition_Units = "meter"
@@ -214,7 +214,7 @@ import numpy as np
 """
 
 # Create SOFAFile object with the latest MultiSpeakerBRIR convention
-sofa = SOFAFile("MultiSpeakerBRIR", version=0.2, specVersion=0.6)
+sofa = SOFAFile("MultiSpeakerBRIR", sofaConventionsVersion=0.2, version=0.6)
 
 # Set dimensions
 sofa._M = 100
@@ -231,16 +231,16 @@ sofa.view()
 """
 
 # ----- Mandatory attributes -----
-sofa.GLOBAL_AuthorContact = ""
-sofa.GLOBAL_Comment = ""
+sofa.GLOBAL_AuthorContact = "TestMode"
+sofa.GLOBAL_Comment = "TestMode"
 sofa.GLOBAL_License = "No license provided, ask the author for permission"
-sofa.GLOBAL_Organization = ""
+sofa.GLOBAL_Organization = "TestMode"
 sofa.GLOBAL_RoomType = "reverberant"
-sofa.GLOBAL_DateCreated = "2019-06-01 19:58:13"
-sofa.GLOBAL_DateModified = "2019-06-01 19:58:13"
-sofa.GLOBAL_Title = ""
-sofa.GLOBAL_DatabaseName = ""
-sofa.GLOBAL_ListenerShortName = ""
+sofa.GLOBAL_DateCreated = "2019-06-07 19:38:06"
+sofa.GLOBAL_DateModified = "2019-06-07 19:38:06"
+sofa.GLOBAL_Title = "TestMode"
+sofa.GLOBAL_DatabaseName = "TestMode"
+sofa.GLOBAL_ListenerShortName = "TestMode"
 sofa.ListenerPosition_Type = "cartesian"
 sofa.ListenerPosition_Units = "meter"
 sofa.ListenerView_Type = "cartesian"
@@ -254,12 +254,12 @@ sofa.EmitterPosition_Units = "meter"
 sofa.Data_SamplingRate_Units = "hertz"
 
 # ----- Non-Mandatory attributes -----
-sofa.GLOBAL_ApplicationName = ""
-sofa.GLOBAL_ApplicationVersion = ""
-sofa.GLOBAL_History = ""
-sofa.GLOBAL_References = ""
-sofa.GLOBAL_Origin = ""
-sofa.GLOBAL_RoomDescription = ""
+sofa.GLOBAL_ApplicationName = "TestMode"
+sofa.GLOBAL_ApplicationVersion = "TestMode"
+sofa.GLOBAL_History = "TestMode"
+sofa.GLOBAL_References = "TestMode"
+sofa.GLOBAL_Origin = "TestMode"
+sofa.GLOBAL_RoomDescription = "TestMode"
 sofa.EmitterView_Type = "cartesian"
 sofa.EmitterView_Units = "meter"
 
@@ -271,39 +271,39 @@ sofa.EmitterView_Units = "meter"
 # ----- Mandatory double variables -----
 
 # Needs dimensions IC or MC
-sofa.ListenerPosition = np.zeros(1)
+sofa.ListenerPosition = np.zeros((sofa._I, sofa._C))
 
 # Needs dimensions IC or MC
-sofa.ListenerUp = np.zeros(1)
+sofa.ListenerUp = np.zeros((sofa._I, sofa._C))
 
 # Needs dimensions IC or MC
-sofa.ListenerView = np.zeros(1)
+sofa.ListenerView = np.zeros((sofa._I, sofa._C))
 
 # Needs dimensions rCI or rCM
-sofa.ReceiverPosition = np.zeros(1)
+sofa.ReceiverPosition = np.zeros((sofa._r, sofa._C, sofa._I))
 
 # Needs dimensions IC or MC
-sofa.SourcePosition = np.zeros(1)
+sofa.SourcePosition = np.zeros((sofa._I, sofa._C))
 
 # Needs dimensions eCI or eCM
-sofa.EmitterPosition = np.zeros(1)
+sofa.EmitterPosition = np.zeros((sofa._e, sofa._C, sofa._I))
 
 # Needs dimensions mREn
-sofa.Data_IR = np.zeros(1)
+sofa.Data_IR = np.zeros((sofa._m, sofa._R, sofa._E, sofa._n))
 
 # Needs dimensions I
-sofa.Data_SamplingRate = np.zeros(1)
+sofa.Data_SamplingRate = np.zeros((sofa._I))
 
 # Needs dimensions IRE or MRE
-sofa.Data_Delay = np.zeros(1)
+sofa.Data_Delay = np.zeros((sofa._I, sofa._R, sofa._E))
 
 # ----- Non-mandatory double variables -----
 
 # Needs dimensions ECI or ECM
-sofa.EmitterUp = np.zeros(1)
+sofa.EmitterUp = np.zeros((sofa._E, sofa._C, sofa._I))
 
 # Needs dimensions ECI or ECM
-sofa.EmitterView = np.zeros(1)
+sofa.EmitterView = np.zeros((sofa._E, sofa._C, sofa._I))
 
 
 """
@@ -365,7 +365,7 @@ import numpy as np
 """
 
 # Create SOFAFile object with the latest SimpleFreeFieldHRIR convention
-sofa = SOFAFile("SimpleFreeFieldHRIR", version=0.3, specVersion=0.5)
+sofa = SOFAFile("SimpleFreeFieldHRIR", sofaConventionsVersion=0.3, version=0.5)
 
 # Set dimensions
 sofa._M = 100
