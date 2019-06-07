@@ -33,7 +33,7 @@ The parameters of the constructor are explained below
 ```python
 [In]: sofa = SOFAFile("simplefreefieldhrir", 0.1, 0.5)
 
-[Out]: SOFAError: Incompatible convention version (0.1) and spec version (0.5) supplied. The following pairs are available for 'SimpleFreeFieldHRIR':
+[Out]: SOFAError: Incompatible SOFAConventionsVersion (0.1) and spec version (0.5) supplied. The following pairs are available for 'SimpleFreeFieldHRIR':
 
 - Version: 1.0, Spec Version: 1.0
 - Version: 0.4, Spec Version: 0.6
