@@ -231,16 +231,16 @@ sofa.view()
 """
 
 # ----- Mandatory attributes -----
-sofa.GLOBAL_AuthorContact = "TestMode"
-sofa.GLOBAL_Comment = "TestMode"
+sofa.GLOBAL_AuthorContact = ""
+sofa.GLOBAL_Comment = ""
 sofa.GLOBAL_License = "No license provided, ask the author for permission"
-sofa.GLOBAL_Organization = "TestMode"
+sofa.GLOBAL_Organization = ""
 sofa.GLOBAL_RoomType = "reverberant"
-sofa.GLOBAL_DateCreated = "2019-06-07 19:38:06"
-sofa.GLOBAL_DateModified = "2019-06-07 19:38:06"
-sofa.GLOBAL_Title = "TestMode"
-sofa.GLOBAL_DatabaseName = "TestMode"
-sofa.GLOBAL_ListenerShortName = "TestMode"
+sofa.GLOBAL_DateCreated = "2019-06-12 12:03:24"
+sofa.GLOBAL_DateModified = "2019-06-12 12:03:24"
+sofa.GLOBAL_Title = ""
+sofa.GLOBAL_DatabaseName = ""
+sofa.GLOBAL_ListenerShortName = ""
 sofa.ListenerPosition_Type = "cartesian"
 sofa.ListenerPosition_Units = "meter"
 sofa.ListenerView_Type = "cartesian"
@@ -254,12 +254,12 @@ sofa.EmitterPosition_Units = "meter"
 sofa.Data_SamplingRate_Units = "hertz"
 
 # ----- Non-Mandatory attributes -----
-sofa.GLOBAL_ApplicationName = "TestMode"
-sofa.GLOBAL_ApplicationVersion = "TestMode"
-sofa.GLOBAL_History = "TestMode"
-sofa.GLOBAL_References = "TestMode"
-sofa.GLOBAL_Origin = "TestMode"
-sofa.GLOBAL_RoomDescription = "TestMode"
+sofa.GLOBAL_ApplicationName = ""
+sofa.GLOBAL_ApplicationVersion = ""
+sofa.GLOBAL_History = ""
+sofa.GLOBAL_References = ""
+sofa.GLOBAL_Origin = ""
+sofa.GLOBAL_RoomDescription = ""
 sofa.EmitterView_Type = "cartesian"
 sofa.EmitterView_Units = "meter"
 
@@ -271,39 +271,39 @@ sofa.EmitterView_Units = "meter"
 # ----- Mandatory double variables -----
 
 # Needs dimensions IC or MC
-sofa.ListenerPosition = np.zeros((sofa._I, sofa._C))
+sofa.ListenerPosition = np.zeros(1)
 
 # Needs dimensions IC or MC
-sofa.ListenerUp = np.zeros((sofa._I, sofa._C))
+sofa.ListenerUp = np.zeros(1)
 
 # Needs dimensions IC or MC
-sofa.ListenerView = np.zeros((sofa._I, sofa._C))
+sofa.ListenerView = np.zeros(1)
 
 # Needs dimensions rCI or rCM
-sofa.ReceiverPosition = np.zeros((sofa._r, sofa._C, sofa._I))
+sofa.ReceiverPosition = np.zeros(1)
 
 # Needs dimensions IC or MC
-sofa.SourcePosition = np.zeros((sofa._I, sofa._C))
+sofa.SourcePosition = np.zeros(1)
 
 # Needs dimensions eCI or eCM
-sofa.EmitterPosition = np.zeros((sofa._e, sofa._C, sofa._I))
+sofa.EmitterPosition = np.zeros(1)
 
 # Needs dimensions mREn
-sofa.Data_IR = np.zeros((sofa._m, sofa._R, sofa._E, sofa._n))
+sofa.Data_IR = np.zeros(1)
 
 # Needs dimensions I
-sofa.Data_SamplingRate = np.zeros((sofa._I))
+sofa.Data_SamplingRate = np.zeros(1)
 
 # Needs dimensions IRE or MRE
-sofa.Data_Delay = np.zeros((sofa._I, sofa._R, sofa._E))
+sofa.Data_Delay = np.zeros(1)
 
 # ----- Non-mandatory double variables -----
 
 # Needs dimensions ECI or ECM
-sofa.EmitterUp = np.zeros((sofa._E, sofa._C, sofa._I))
+sofa.EmitterUp = np.zeros(1)
 
 # Needs dimensions ECI or ECM
-sofa.EmitterView = np.zeros((sofa._E, sofa._C, sofa._I))
+sofa.EmitterView = np.zeros(1)
 
 
 """
