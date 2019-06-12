@@ -28,7 +28,7 @@ This will generate the following files in the directory the script above is run:
 └── SimpleFreeFieldHRIR_0.5_0.3.py
 
 ```
-The contents of each example file are displayed below for demonstration, with default dimension and parameter values where available. These files may be edited to insert the necessary information (whilst removing any non-mandatory options if desired using a value of **None**) and then run to generate the corresponding SOFA files using the SOFASonix API.
+The contents of each example file are displayed below for demonstration, with default dimension and parameter values where available. These files may be edited to insert the necessary information (whilst removing any non-mandatory options if desired using a value of `None`) and then run to generate the corresponding SOFA files using the SOFASonix API.
 
 **Note** By default, the TemplateGenerator assigns a value of None to all non-mandatory parameters. This means they will be removed and hence not be included in the exported SOFA file. This default assignment is simply for convenience and can be disabled using the ```useNone=False``` argument, as seen with the MultiSpeakerBRIR case.
 
