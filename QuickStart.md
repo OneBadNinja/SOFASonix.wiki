@@ -27,7 +27,7 @@ The parameters of the constructor are explained below
 * **load** - A boolean parameter used only when [loading files](https://github.com/OneBadNinja/SOFASonix/wiki/QuickStart#user-content-6---loading-a-sofa-file) to prevent overwriting the "GLOBAL:DateCreated" and "GLOBAL:DateModified" parameters. This is for internal use only, and can be safely ignored.
 * **dims** - The explicit value for any SOFA dimension can be passed directly to the constructor (ie N = 1024, E = 2).
 
-**Note:** The supplied *version* and *specVersions* must be compatible with the
+**Note:** The supplied *version* and *sofaConventionsVersion* must be compatible with the
 [supported conventions](https://github.com/OneBadNinja/SOFASonix/wiki/Supported-Conventions) along with the convention name. Should there be any issues, SOFASonix will raise an informative SOFAError such as shown below
 
 ```python
