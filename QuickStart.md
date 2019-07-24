@@ -150,7 +150,7 @@ Once all parameters required by the convention are supplied, the export() method
 sofa.export("SOFAFILENAME")
 ```
 
-This will generate a file SOFAFILENAME.sofa in the same directroy. **Note:** the .sofa extension is appended automatically. 
+This will generate a file SOFAFILENAME.sofa in the same directory. **Note:** the .sofa extension is appended automatically. 
 
 The export() will only be successful provided that data validation is passed. Should there be any issues, informative exceptions will be raised when export() is called.
 
@@ -179,5 +179,5 @@ data = loadsofa.data_ir
 loadsofa.global_comment = "This is a new description of the file"
 
 # Re-export sofa file
-loadsofa.export("sofafile_new.sofa")
+loadsofa.export("sofafile_new")
 ```
