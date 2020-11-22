@@ -17,7 +17,7 @@ The SOFASonix schema can be initialised as follows
 ```python
 from SOFASonix import SOFAFile
 
-sofa = SOFAFile(convention, sofaConventionsVersion=False, version=False, load=False, **dims)
+sofa = SOFAFile(convention, sofaConventionsVersion=False, version=False, load=False, verbose=True,  **dims)
 ```
 
 The parameters of the constructor are explained below
@@ -25,6 +25,7 @@ The parameters of the constructor are explained below
 * **sofaConventionsVersion** - The "GLOBAL:SOFAConventionsVersion" of the convention (as defined in the global parameters of every SOFA conventnion). This is optional and defaults to the latest.
 * **version** - The "GLOBAL:Version" parameter of the convention. Optional and defaults to the latest
 * **load** - A boolean parameter used only when [loading files](https://github.com/OneBadNinja/SOFASonix/wiki/QuickStart#user-content-6---loading-a-sofa-file) to prevent overwriting the "GLOBAL:DateCreated" and "GLOBAL:DateModified" parameters. This is for internal use only, and can be safely ignored.
+* **verbose** - Whether to print informative messages when loading SOFAFiles (particularly setting/deleting parameters) or not. By default this is active and will print messages ie in cases where a dimension is set based on a parameter (see section 2.3). This can be switched off by setting to *False* to prevent message clutter when using the API as part of larger scripts.
 * **dims** - The explicit value for any SOFA dimension can be passed directly to the constructor (ie N = 1024, E = 2).
 
 **Note:** The supplied *version* and *sofaConventionsVersion* must be compatible with the
@@ -159,10 +160,10 @@ The export() will only be successful provided that data validation is passed. Sh
 SOFA files may be loaded using the load() command.
 
 ```python
-loadsofa = SOFAFile.load("sofafile.sofa")
+loadsofa = SOFAFile.load("sofafile.sofa", verbose=True)
 ```
 
-The load() function also supports custom parameters that may be added from third party APIs which are not part of the official convention. Messages will be printed in the console specifying which of these 'foreign parameters' has been imported (these may also be exported without any issues when saving a modified variant of the file).
+The load() function also supports custom parameters that may be added from third party APIs which are not part of the official convention. Messages will be printed in the console specifying which of these 'foreign parameters' has been imported (these may also be exported without any issues when saving a modified variant of the file). An optional **verbose** parameter can also be set here, which sets the verbose mode for the SOFAFile instance (see section 1).
 
 Once the SOFA file has been loaded, the same methods/functions are applicable from sections 2-5.
 
