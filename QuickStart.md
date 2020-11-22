@@ -163,7 +163,7 @@ SOFA files may be loaded using the load() command.
 loadsofa = SOFAFile.load("sofafile.sofa", verbose=True)
 ```
 
-The load() function also supports custom parameters that may be added from third party APIs which are not part of the official convention. Messages will be printed in the console specifying which of these 'foreign parameters' has been imported (these may also be exported without any issues when saving a modified variant of the file). An optional **verbose** parameter can also be set here, which sets the verbose mode for the SOFAFile instance (see section 1).
+The load() function also supports custom parameters that may be added from third party APIs which are not part of the official convention. Messages will be printed in the console specifying which of these 'foreign parameters' has been imported (these may also be exported without any issues when saving a modified variant of the file). An optional **verbose** parameter can also be set here, which sets the verbose mode for the returned SOFAFile instance (see section 1).
 
 Once the SOFA file has been loaded, the same methods/functions are applicable from sections 2-5.
 
