@@ -17,7 +17,7 @@ The SOFASonix schema can be initialised as follows
 ```python
 from SOFASonix import SOFAFile
 
-sofa = SOFAFile(convention, sofaConventionsVersion=False, version=False, load=False, verbose=True,  **dims)
+sofa = SOFAFile(convention, sofaConventionsVersion=False, version=False, load=False, verbose=True, **dims)
 ```
 
 The parameters of the constructor are explained below
